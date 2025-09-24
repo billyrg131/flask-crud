@@ -1,0 +1,61 @@
+{% extends "./master.html" %} {% include './header.html' %}{% block title
+%}Student List{% endblock %} {%block content %}
+<div class="alert alert-success">
+	{% with msgs = get_flashed_messages() %} {% for msg in msgs %} {{ msg }}
+	<button
+		type="button"
+		class="close btn-close"
+		data-bs-dismiss="alert"
+	></button>
+	{% endfor %} {% endwith %}
+</div>
+<div class="row">
+	<div class="col-md-4"></div>
+	<div class="col-md-4">
+		<h1 style="text-align: center">Student List</h1>
+	</div>
+	<div class="col-md-4"></div>
+</div>
+<div class="row">
+	<div class="col-md-1"></div>
+	<div class="col-md-10">
+		{% for student in students %}
+		<table id="studentTb">
+			<thead>
+				<th>Id</th>
+				<th>Name</th>
+				<th>Email</th>
+				<th>Year</th>
+				<th>Gender</th>
+				<th>Hobbies</th>
+				<th>Country</th>
+				<th>Actions</th>
+			</thead>
+			<tr>
+				<td>{{ loop.index }}</td>
+				<td>{{ student.full_name}}</td>
+				<td>{{ student.email }}</td>
+				<td>{{ student.year }}</td>
+				<td>{{ student.gender }}</td>
+				<td>{{ student.hobbies }}</td>
+				<td>{{ student.country }}</td>
+				<td>
+					<span style="color: green">
+						<a href="/{{ student.student_id }}/edit">
+							<i class="fas fa-edit"></i>
+						</a>
+					</span>
+					|
+					<span style="color: red">
+						<a href="/{{ student.student_id }}/delete ">
+							<i class="fas fa-trash-alt"></i>
+						</a>
+					</span>
+				</td>
+			</tr>
+		</table>
+		{% endfor %}
+	</div>
+	<div class="col-md-1"></div>
+</div>
+{% endblock %}

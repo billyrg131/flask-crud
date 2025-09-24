@@ -1,0 +1,66 @@
+{% extends "./master.html" %}{% block title %}Home{% endblock %} {% block
+content %}
+<div class="row">
+	<div class="col-md-4"></div>
+	<div class="col-md-4">
+		<div class="alert alert-success">
+			{% with msgs = get_flashed_messages() %} {% for msg in msgs %} {{ msg }}
+			<button
+				type="button"
+				class="close btn-close"
+				data-bs-dismiss="alert"
+			></button>
+			{% endfor %} {% endwith %}
+		</div>
+		<form method="post" action="#" style="text-align: center">
+			<label>Full Name:</label>
+			<br />
+			<input type="text" name="full_name" placeholder="Full Name..." />
+			<br />
+			<br />
+			<label>Email:</label>
+			<br />
+			<input type="email" name="email" placeholder="Email..." />
+			<br />
+			<br />
+			<label>Year Class:</label>
+			<br />
+			<input type="text" name="year" placeholder="Year Class..." />
+			<br />
+			<br />
+			<label>Password:</label>
+			<br />
+			<input type="password" name="password" placeholder="Password..." />
+			<br />
+			<br />
+			<label>Gender:</label>
+			<br />
+			Male: <input type="radio" name="gender" value="male" /> Female:
+			<input type="radio" name="gender" value="female" />
+			<br />
+			<br />
+			<label>Hobbies:</label>
+			<br />
+			Football:
+			<input type="checkbox" name="hobbies" value="football" /> Reading:
+			<input type="checkbox" name="hobbies" value="reading" /> Swimming:
+			<input type="checkbox" name="hobbies" value="swimming" />
+			<br />
+			<br />
+			<label>Country:</label>
+			<br />
+			<select name="country">
+				<option value="USA">USA</option>
+				<option value="UK">UK</option>
+				<option value="Canada">Canada</option>
+				<option value="Mexico">Mexico</option>
+				<option value="France">France</option>
+			</select>
+			<br />
+			<br />
+			<input type="submit" value="Submit" class="btn btn-outline-danger" />
+		</form>
+	</div>
+	<div class="col-md-4"></div>
+</div>
+{% endblock %}

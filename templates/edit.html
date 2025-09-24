@@ -1,0 +1,131 @@
+{% extends "./master.html" %}{% block title %}Edit{% endblock %} {% block
+content %}
+<div class="row">
+	<div class="col-md-4"></div>
+	<div class="col-md-4">
+		{% with messages = get_flashed_messages() %}
+			<div class="alert alert-success">
+				{% for msg in messages %} {% if msg %}
+				<p>{{msg}}</p>
+				{% endif %} {% endfor %}
+
+				<button
+					type="button"
+					class="close btn-close"
+					data-dismiss="alert"
+				></button>
+			</div>
+			{% endwith %}
+		<h1 style="text-align: center; margin-bottom: 20px;">Edit</h1>
+		<form method="post" action="#" style="text-align: center">
+			<label>Full Name:</label>
+			<br />
+			<input
+				type="text"
+				name="full_name"
+				placeholder="Full Name..."
+				value="{{ student.full_name }}"
+			/>
+			<br />
+			<br />
+			<label>Email:</label>
+			<br />
+			<input
+				type="email"
+				name="email"
+				placeholder="Email..."
+				value="{{ student.email }}"
+			/>
+			<br />
+			<br />
+			<label>Year Class:</label>
+			<br />
+			<input
+				type="text"
+				name="year"
+				placeholder="Year Class..."
+				value="{{ student.year }}"
+			/>
+			<br />
+			<br />
+			<label>Password:</label>
+			<br />
+			<input
+				type="password"
+				name="password"
+				placeholder="Password..."
+				value="{{ student.password }}"
+			/>
+			<br />
+			<br />
+			<label>Gender:</label>
+			<br />
+			Male: <input type="radio" name="gender" value="male" 
+			{% if student.gender == "male" %}
+				checked
+			{% endif %}
+			/> Female:
+			<input type="radio" name="gender" value="female" 
+			{% if student.gender == "female" %}
+				checked
+			{% endif %}
+			/>
+			<br />
+			<br />
+			<label>Hobbies:</label>
+			<br />
+			Football:
+			<input type="checkbox" name="hobbies" value="football" 
+			{% if "football" in student.hobbies %}
+				checked
+			{% endif %}
+			/> Reading:
+			<input type="checkbox" name="hobbies" value="reading" 
+			{% if "reading" in student.hobbies %}
+				checked
+			{% endif %}
+			/> Swimming:
+			<input type="checkbox" name="hobbies" value="swimming" 
+			{% if "swimming" in student.hobbies %}
+				checked
+			{% endif %}
+			/>
+			<br />
+			<br />
+			<label>Country:</label>
+			<br />
+			<select name="country">
+				<option value="USA"
+				{% if "USA" in student.country %}
+					selected 
+				{% endif %}
+				>USA</option>
+				<option value="UK"
+				{% if "UK" in student.country %}
+					selected 
+				{% endif %}
+				>UK</option>
+				<option value="Canada"
+				{% if "Canada" in student.country %}
+					selected 
+				{% endif %}
+				>Canada</option>
+				<option value="Mexico"
+				{% if "Mexico" in student.country %}
+					selected 
+				{% endif %}
+				>Mexico</option>
+				<option value="France"
+				{% if "France" in student.country %}
+					selected 
+				{% endif %}
+				>France</option>
+			</select>
+			<br />
+			<br />
+			<input type="submit" value="Submit" class="btn btn-outline-danger" />
+		</form>
+	</div>
+	<div class="col-md-4"></div>
+</div>
+{% endblock %}

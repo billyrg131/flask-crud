@@ -1,0 +1,21 @@
+#studentTb {
+	text-align: center;
+	margin: auto;
+	width: 50vw;
+	margin-bottom: 20px;
+}
+
+#studentTb thead {
+	background: red;
+	color: aliceblue;
+}
+#studentTb:nth-child(even) {
+	background-color: cadetblue;
+	color: whitesmoke;
+	font-weight: 900;
+}
+#studentTb th,
+#studentTb td {
+	border: 1px dashed black;
+	padding: 8px;
+}
